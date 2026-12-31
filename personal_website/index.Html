@@ -1,0 +1,219 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chilly Family Homepage</title>
+
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+    <body>
+      
+<header class="site-header">
+
+ 
+    <a class="brand" href="index.Html">
+        Chilly Family ♡
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+
+        <a class="active" href="index.Html">Home</a>
+
+        <a href="profile.html">Profile</a>
+
+        <a href="gallery.html">Gallery</a>
+
+   
+        <div class="dropdown">
+
+            <a href="#" onclick="toggleDropdown(event)">
+                Game ▼
+            </a>
+
+            <ul class="dropdown-menu" id="dropdownmenu">
+                <li><a href="Tangkap.html">Catch Game</a></li>
+                <li><a href="Snake.html">Game 2</a></li>
+            </ul>
+
+        </div>
+
+        <a href="labwork.html">Labwork</a>
+
+        <a href="contact.html">Contact</a>
+
+    </nav>
+
+    <div class="header-actions">
+        <div class="malaysia-clock">
+            <span id="malaysiaDate"></span>
+            <span id="malaysiaTime">Memuatkan masa...</span>
+        </div>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Switch colour mode">☾</button>
+        <button class="menu-button" id="menuToggle" type="button" aria-label="Open menu">☰</button>
+    </div>
+
+</header>
+
+     
+    <section class="hero">
+        <h1> Welcome to Chilly Family!</h1>
+        <p>A little corner of the house that is filled with blue skies and happiness.</p>
+        <a href="profile.html" class="button" onclick="myFunction(); return false;">Explore More</a>
+        <p id="demo"></p>
+    </section>
+<section class="home-cards">
+
+
+<section class="home-cards">
+
+
+    <div class="home-card card-one">
+
+        <div class="card-content">
+            <span class="card-label">GET TO KNOW ME</span>
+
+            <h2>About Me</h2>
+
+            <p>
+                Want to know more about me?
+                Explore my personal profile,
+                interests and skills!
+            </p>
+
+            <a href="Profile.html" class="card-button">
+                Explore Profile ♡
+            </a>
+        </div>
+             <div class="card-image">
+            <img src="images/profile.png" alt="Profile picture">
+        </div>
+
+
+    </div>
+
+
+
+    <div class="home-card card-two">
+
+        <div class="card-content">
+            <span class="card-label">MY COLLECTION</span>
+
+            <h2>My Gallery</h2>
+
+            <p>
+                Take a look at my favourite pictures,
+                creative ideas and beautiful moments.
+            </p>
+
+            <a href="Gallery.html" class="card-button">
+                Explore Gallery ♡
+                
+            </a>
+                   <div class="card-image">
+            <img src="images/Dit_Family.png" alt="Gallery picture">
+        </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="home-card card-three">
+
+        <div class="card-content">
+            <span class="card-label">MY PROJECTS</span>
+
+            <h2>My Labwork</h2>
+
+            <p>
+                Discover my practical assignments,
+                coding exercises and web design projects.
+            </p>
+
+            <a href="Labwork.html" class="card-button">
+                Explore Labwork ♡
+            </a>
+        </div>
+
+        <div class="card-image">
+            <img src="images/Task1.png" alt="Labwork picture">
+        </div>
+
+    </div>
+
+</section>
+
+</section>
+   <footer>
+   <p>  © 2026 My Website | Made with ♡ </p>
+   </footer>
+
+   <script>
+    function toggleDropdown(event) {
+        event.preventDefault();
+
+        document.getElementById("dropdownmenu").classList.toggle("show");
+    }
+    function myFunction() {
+    if (confirm("Press OK to enter the next page")) {
+        window.location.href = "profile.html";
+    } else {
+        alert("You cancelled!");
+    }
+}
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", function() {
+
+    document.body.classList.toggle("dark-mode");
+
+
+    if (document.body.classList.contains("dark-mode")) {
+
+        themeToggle.textContent = "☀";
+
+        localStorage.setItem("theme", "dark");
+
+    } else {
+
+        themeToggle.textContent = "☾";
+
+        localStorage.setItem("theme", "light");
+
+    }
+
+});
+function updateMalaysiaClock() {
+    const now = new Date();
+
+    const dateElement = document.getElementById("malaysiaDate");
+    const timeElement = document.getElementById("malaysiaTime");
+
+    if (!dateElement || !timeElement) return;
+
+    const dateFormatter = new Intl.DateTimeFormat("ms-MY", {
+        timeZone: "Asia/Kuala_Lumpur",
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+
+    const timeFormatter = new Intl.DateTimeFormat("ms-MY", {
+        timeZone: "Asia/Kuala_Lumpur",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+    });
+
+    dateElement.textContent = dateFormatter.format(now);
+    timeElement.textContent = timeFormatter.format(now);
+}
+
+updateMalaysiaClock();
+setInterval(updateMalaysiaClock, 1000);
+   </script>
+
+    </body>
+</html>
