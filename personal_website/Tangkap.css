@@ -1,0 +1,563 @@
+/* =========================================
+   CHILLY FAMILY - CATCH GAME
+========================================= */
+
+:root {
+    --page-bg: #EAF6FF;
+    --header-bg: #BDE0FE;
+    --blue: #315C7D;
+    --pink: #E58AB4;
+    --pink-light: #FADCE9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(250, 220, 233, 0.55), transparent 25%),
+        radial-gradient(circle at 90% 75%, rgba(189, 224, 254, 0.65), transparent 28%),
+        var(--page-bg);
+    color: var(--blue);
+    font-family: "Quicksand", sans-serif;
+    line-height: 1.6;
+}
+
+/* ---------- Navigation ---------- */
+.site-header {
+    width: 100%;
+    min-height: 78px;
+    padding: 14px clamp(20px, 5vw, 65px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    position: relative;
+    z-index: 20;
+    background: rgba(189, 224, 254, 0.92);
+    border-bottom: 1px solid rgba(49, 92, 125, 0.10);
+    box-shadow: 0 4px 18px rgba(49, 92, 125, 0.06);
+    backdrop-filter: blur(12px);
+}
+
+.brand {
+    color: var(--blue);
+    font-family: "Playfair Display", serif;
+    font-size: clamp(21px, 2vw, 27px);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    letter-spacing: -0.5px;
+}
+
+.brand:hover {
+    color: var(--pink);
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(13px, 2vw, 27px);
+}
+
+.main-nav > a,
+.dropdown > a {
+    display: inline-block;
+    padding: 8px 0;
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    position: relative;
+}
+
+.main-nav > a::after,
+.dropdown > a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 0;
+    height: 2px;
+    border-radius: 5px;
+    background: var(--pink);
+    transition: width 0.25s ease;
+}
+
+.main-nav > a:hover,
+.main-nav > a.active,
+.dropdown > a:hover {
+    color: #C76D98;
+}
+
+.main-nav > a:hover::after,
+.main-nav > a.active::after,
+.dropdown > a:hover::after {
+    width: 100%;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+}
+
+.icon-button,
+.menu-button {
+    width: 39px;
+    height: 39px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(49, 92, 125, 0.18);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.62);
+    color: var(--blue);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.icon-button:hover,
+.menu-button:hover {
+    background: var(--pink-light);
+    color: #C76D98;
+}
+
+.menu-button {
+    display: none;
+}
+
+/* ---------- Game dropdown ---------- */
+.dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 9px);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 165px;
+    padding: 8px;
+    margin: 0;
+    list-style: none;
+    background: #EAF6FF;
+    border: 1px solid #B8D9EF;
+    border-radius: 15px;
+    box-shadow: 0 12px 28px rgba(49, 92, 125, 0.17);
+    z-index: 30;
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+.dropdown-menu li {
+    list-style: none;
+    border-bottom: 1px solid #F1B9D1;
+}
+
+.dropdown-menu li:last-child {
+    border-bottom: none;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 9px;
+    color: #42627A;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.dropdown-menu li a:hover {
+    background: #FADCE9;
+    color: #C76D98;
+}
+
+/* ---------- Game layout ---------- */
+.game {
+    width: min(800px, calc(100% - 32px));
+    margin: 32px auto;
+}
+
+/* Score bar */
+.top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    margin-bottom: 12px;
+}
+
+.top-bar h1 {
+    margin: 0 auto 0 0;
+    font-size: 1.75rem;
+    color: var(--blue);
+}
+
+.top-bar p {
+    margin: 0;
+}
+
+.top-bar strong {
+    margin-left: 4px;
+    color: #C76D98;
+    font-size: 1.25rem;
+}
+
+.lives {
+    display: flex;
+    gap: 4px;
+}
+
+.lives img {
+    width: 26px;
+    height: 26px;
+}
+
+.lives img.lost {
+    opacity: 0.25;
+    filter: grayscale(1);
+}
+
+/* Game stage */
+.stage {
+    position: relative;
+    overflow: hidden;
+    border: 6px solid white;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(49, 92, 125, 0.12);
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: none;
+}
+
+/* Start / end panel */
+.panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px;
+    background: rgba(24, 56, 33, 0.8);
+    color: #fffbe9;
+    text-align: center;
+}
+
+.panel[hidden] {
+    display: none;
+}
+
+.panel h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 6vw, 2.75rem);
+}
+
+.panel p {
+    max-width: 36ch;
+    margin: 0;
+    line-height: 1.5;
+}
+
+#start-btn {
+    padding: 12px 28px;
+    border: 0;
+    border-radius: 10px;
+    background: #ffd43a;
+    color: #3a2b05;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#start-btn:hover {
+    background: #ffe27a;
+}
+
+#start-btn:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+.help {
+    margin: 12px 0 0;
+    text-align: center;
+    color: var(--blue);
+}
+
+/* ---------- Dark mode ---------- */
+body.dark-mode {
+    --page-bg: #171D2B;
+    --header-bg: #263750;
+    --blue: #E0ECF7;
+
+    background:
+        radial-gradient(circle at 12% 18%, rgba(229, 138, 180, 0.10), transparent 25%),
+        radial-gradient(circle at 90% 75%, rgba(100, 151, 190, 0.12), transparent 28%),
+        var(--page-bg);
+    color: var(--blue);
+}
+
+body.dark-mode .site-header {
+    background: rgba(37, 47, 69, 0.96);
+    border-bottom-color: rgba(210, 225, 240, 0.10);
+}
+
+body.dark-mode .brand,
+body.dark-mode .main-nav > a,
+body.dark-mode .dropdown > a,
+body.dark-mode .top-bar h1,
+body.dark-mode .help {
+    color: #E0ECF7;
+}
+
+body.dark-mode .main-nav > a:hover,
+body.dark-mode .main-nav > a.active,
+body.dark-mode .dropdown > a:hover,
+body.dark-mode .brand:hover {
+    color: #F0AFCB;
+}
+
+body.dark-mode .icon-button,
+body.dark-mode .menu-button {
+    background: #35445E;
+    border-color: #536985;
+    color: #E0ECF7;
+}
+
+body.dark-mode .dropdown-menu {
+    background: #263750;
+    border-color: #48617C;
+}
+
+body.dark-mode .dropdown-menu li a {
+    color: #E0ECF7;
+}
+
+body.dark-mode .dropdown-menu li a:hover {
+    background: #49364B;
+    color: #F0AFCB;
+}
+
+body.dark-mode .top-bar strong {
+    color: #F0AFCB;
+}
+
+body.dark-mode .stage {
+    border-color: #465C78;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.30);
+}
+
+/* ---------- Responsive navigation and game ---------- */
+@media (max-width: 760px) {
+    .site-header {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px 18px;
+    }
+
+    .menu-button {
+        display: inline-flex;
+    }
+
+    .main-nav {
+        display: none;
+        width: 100%;
+        order: 3;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+        padding: 10px 0;
+    }
+
+    .main-nav.open {
+        display: flex;
+    }
+
+    .dropdown {
+        display: block;
+    }
+
+    .dropdown-menu {
+        position: static;
+        transform: none;
+        margin: 5px 0 8px;
+    }
+
+    .game {
+        margin: 22px auto;
+    }
+
+    .top-bar {
+        gap: 8px 14px;
+    }
+
+    .top-bar h1 {
+        width: 100%;
+        font-size: 1.5rem;
+    }
+}
+/* MALAYSIA CLOCK */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.malaysia-clock {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.3;
+    color: #42627A;
+}
+
+#malaysiaDate {
+    font-size: 10px;
+    font-weight: bold;
+    color: #7894A8;
+}
+
+#malaysiaTime {
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* DARK MODE */
+body.dark-mode .malaysia-clock {
+    color: #EAF6FF;
+}
+
+body.dark-mode #malaysiaDate {
+    color: #BDE0FE;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .header-actions {
+        gap: 8px;
+    }
+
+    #malaysiaDate {
+        font-size: 8px;
+    }
+
+    #malaysiaTime {
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================
+   DARK MODE - CATCH FRUIT GAME
+   ========================================= */
+body.dark-mode {
+    --page-bg: #171D2B;
+    --header-bg: #263750;
+    --blue: #E0ECF7;
+    --pink: #F0AFCB;
+    --pink-light: #49364B;
+
+    background:
+        radial-gradient(circle at 12% 18%, rgba(229, 138, 180, 0.10), transparent 25%),
+        radial-gradient(circle at 90% 75%, rgba(100, 151, 190, 0.12), transparent 28%),
+        var(--page-bg);
+    color: var(--blue);
+}
+
+body.dark-mode .site-header {
+    background: rgba(37, 47, 69, 0.96);
+    border-bottom-color: rgba(210, 225, 240, 0.10);
+}
+
+body.dark-mode .brand,
+body.dark-mode .main-nav > a,
+body.dark-mode .dropdown > a,
+body.dark-mode .help,
+body.dark-mode .top-bar h1 {
+    color: #E0ECF7;
+}
+
+body.dark-mode .main-nav > a:hover,
+body.dark-mode .main-nav > a.active,
+body.dark-mode .dropdown > a:hover,
+body.dark-mode .brand:hover {
+    color: #F0AFCB;
+}
+
+body.dark-mode .icon-button,
+body.dark-mode .menu-button {
+    background: #35445E;
+    border-color: #536985;
+    color: #E0ECF7;
+}
+
+body.dark-mode .dropdown-menu {
+    background: #263750;
+    border-color: #48617C;
+}
+
+body.dark-mode .dropdown-menu li a {
+    color: #E0ECF7;
+}
+
+body.dark-mode .dropdown-menu li a:hover {
+    background: #49364B;
+    color: #F0AFCB;
+}
+
+body.dark-mode .top-bar strong {
+    color: #F0AFCB;
+}
+
+body.dark-mode .stage {
+    border-color: #465C78;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.30);
+}
+
+body.dark-mode .panel {
+    background: rgba(20, 30, 45, 0.88);
+    color: #E0ECF7;
+}
+
+body.dark-mode #start-btn {
+    background: #F0AFCB;
+    color: #263044;
+}
+
+body.dark-mode #start-btn:hover {
+    background: #F7C5D9;
+}
+
+body.dark-mode .malaysia-clock,
+body.dark-mode #malaysiaDate {
+    color: #E0ECF7;
+}
+
