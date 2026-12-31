@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+        <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+
+    <link rel="stylesheet" href="profile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+ <body>
+     <header class="site-header">
+
+    <a class="brand" href="index.html">
+        Chilly Family ♡
+    </a>
+
+   
+    <nav class="main-nav" id="mainNav">
+
+        <a  href="index.html">Home</a>
+
+        <a class="active" href="profile.html">Profile</a>
+
+        <a href="gallery.html">Gallery</a>
+
+      
+        <div class="dropdown">
+
+            <a href="#" onclick="toggleDropdown(event)">
+                Game ▼
+            </a>
+
+            <ul class="dropdown-menu" id="dropdownmenu">
+                <li><a href="Tangkap.html">Catch Game</a></li>
+                <li><a href="Snake.html">Game 2</a></li>
+            </ul>
+
+        </div>
+
+        <a href="labwork.html">Labwork</a>
+
+        <a href="contact.html">Contact</a>
+
+    </nav>
+
+    <div class="header-actions">
+        <div class="malaysia-clock">
+            <span id="malaysiaDate"></span>
+            <span id="malaysiaTime">Memuatkan masa...</span>
+        </div>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Switch colour mode">☾</button>
+        <button class="menu-button" id="menuToggle" type="button" aria-label="Open menu">☰</button>
+    </div>
+
+</header>
+ <main class="profile-container">
+
+        <section class="profile-hero">
+            <img src="images/profile.png" alt="My profile picture">
+            
+            <div class="hero-details">
+                <span>WELCOME TO MY PROFILE</span>
+
+                <h1>MUAZ ADLAN</h1>
+
+                <h3>Diploma in Information Technology</h3>
+
+                <p>Polikteknik Metro Kuala Lumpur <br>Semester 2</p>
+
+               <div class="profile-tags">
+                <span>IT Student</span>
+                <span>Streamer </span>
+                <span>Mediator</span>
+               </div>
+            </div>
+        </section>
+
+        <section class="profile-section">
+        <div class="section-number">01
+        <h2>About me</h2>
+        </div>
+
+        <div class="about-card">
+        
+            <div class="about-image">
+                <img src="images/chilly_Elysmora.jpg" alt="profile_stream">
+            </div>
+            <div class="about-text">
+                <h3>Hello, I'm Muaz Adlan or U can call me Chilly!</h3>
+
+                <p>
+                    In real life, I am a  Diploma in Information Technology
+                    student at Politeknik Metro Kuala Lumpur. I am learning to become
+                    a game developer. Meanwhile, I am Streamer who goes by "chilly"
+                    that live on Tiktok and Youtube (sometime). Playing game and cosplaying 
+                    is my fav hobby. my mains game to play is gacha games and minecraft.
+                </p>
+            </div>
+        </div>
+        </section>
+       </main>
+     <footer>
+   <p>  © 2026 My Website | Made with ♡ </p>
+   </footer>
+
+
+<script>
+ function toggleDropdown(event) {
+        event.preventDefault();
+
+        document.getElementById("dropdownmenu").classList.toggle("show");
+    }
+    function myFunction() {
+    if (confirm("Press OK to enter the next page")) {
+        window.location.href = "Intro.html";
+    } else {
+        alert("You cancelled!");
+    }
+}
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", function() {
+
+    document.body.classList.toggle("dark-mode");
+
+   
+    if (document.body.classList.contains("dark-mode")) {
+
+        themeToggle.textContent = "☀";
+
+        localStorage.setItem("theme", "dark");
+
+    } else {
+
+        themeToggle.textContent = "☾";
+
+        localStorage.setItem("theme", "light");
+
+    }
+
+});
+function updateMalaysiaClock() {
+    const now = new Date();
+
+    const dateElement = document.getElementById("malaysiaDate");
+    const timeElement = document.getElementById("malaysiaTime");
+
+    if (!dateElement || !timeElement) return;
+
+    const dateFormatter = new Intl.DateTimeFormat("ms-MY", {
+        timeZone: "Asia/Kuala_Lumpur",
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+
+    const timeFormatter = new Intl.DateTimeFormat("ms-MY", {
+        timeZone: "Asia/Kuala_Lumpur",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+    });
+
+    dateElement.textContent = dateFormatter.format(now);
+    timeElement.textContent = timeFormatter.format(now);
+}
+
+updateMalaysiaClock();
+setInterval(updateMalaysiaClock, 1000);
+</script>
+ </body>
+</html>

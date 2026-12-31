@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake Game | Chilly Family</title>
+  <link rel="stylesheet" href="Snake.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Chilly Family ♡</a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="profile.html">Profile</a>
+      <a href="gallery.html">Gallery</a>
+      <div class="dropdown">
+        <a href="#" onclick="toggleDropdown(event)">Game ▼</a>
+        <ul class="dropdown-menu" id="dropdownmenu">
+          <li><a href="Tangkap.html">Catch Game</a></li>
+          <li><a href="Snake.html">Snake Game</a></li>
+        </ul>
+      </div>
+      <a href="labwork.html">Labwork</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+        <div class="malaysia-clock">
+            <span id="malaysiaDate"></span>
+            <span id="malaysiaTime">Memuatkan masa...</span>
+        </div>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Switch colour mode">☾</button>
+        <button class="menu-button" id="menuToggle" type="button" aria-label="Open menu">☰</button>
+    </div>
+
+</header>
+
+  <main class="game-container">
+    <div class="game-heading">
+      <span>✦ A LITTLE ARCADE GAME ✦</span>
+      <h1>Snake Game 🐍</h1>
+      <p>Eat the food and grow your snake!</p>
+    </div>
+
+    <div class="score-board">
+      <div><span>SCORE</span><h2 id="score">0</h2></div>
+      <div><span>BEST SCORE</span><h2 id="bestScore">0</h2></div>
+    </div>
+
+    <div class="game-wrapper">
+      <canvas id="gameCanvas" width="400" height="400" aria-label="Snake game board"></canvas>
+      <div class="game-overlay" id="gameOverlay">
+        <h2 id="overlayTitle">Ready to Play?</h2>
+        <p id="overlayText">Use your arrow keys or WASD to move the snake!</p>
+        <button id="startBtn" type="button">Start Game ♡</button>
+      </div>
+    </div>
+
+    <div class="game-buttons">
+      <button id="pauseBtn" type="button">Pause</button>
+      <button id="restartBtn" type="button">Restart</button>
+    </div>
+
+    <p class="game-instructions">♡ Use Arrow Keys or WASD to control your snake.<br>Eat the pink food and avoid hitting the walls or yourself!</p>
+
+    <div class="mobile-controls" aria-label="Touch controls">
+      <button class="up" data-direction="up" type="button">▲</button>
+      <div>
+        <button data-direction="left" type="button">◀</button>
+        <button data-direction="down" type="button">▼</button>
+        <button data-direction="right" type="button">▶</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2026 My Website | Made with ♡</footer>
+  <script src="Snake.js"></script>
+</body>
+</html>

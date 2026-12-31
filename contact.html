@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+        <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+
+    <link rel="stylesheet" href="contact.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+ <body>
+     <header class="site-header">
+
+   
+    <a class="brand" href="index.html">
+        Chilly Family ♡
+    </a>
+
+
+    <nav class="main-nav" id="mainNav">
+
+        <a  href="index.html">Home</a>
+
+        <a  href="profile.html">Profile</a>
+
+        <a  href="gallery.html">Gallery</a>
+
+      
+        <div class="dropdown">
+
+            <a href="#" onclick="toggleDropdown(event)">
+                Game ▼
+            </a>
+
+            <ul class="dropdown-menu" id="dropdownmenu">
+                <li><a href="Tangkap.html">Catch Game</a></li>
+                <li><a href="Snake.html">Game 2</a></li>
+            </ul>
+
+        </div>
+
+        <a href="labwork.html">Labwork</a>
+
+        <a class="active" href="contact.html">Contact</a>
+
+    </nav>
+
+    <div class="header-actions">
+        <div class="malaysia-clock">
+            <span id="malaysiaDate"></span>
+            <span id="malaysiaTime">Memuatkan masa...</span>
+        </div>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Switch colour mode">☾</button>
+        <button class="menu-button" id="menuToggle" type="button" aria-label="Open menu">☰</button>
+    </div>
+
+</header>
+
+
+    <main class="contact-container">
+
+    
+        <section class="contact-hero">
+
+            <span>GET IN TOUCH</span>
+
+            <h1>Contact Me</h1>
+
+            <p>
+                Feel free to contact me through any of the platforms below.
+                I'm always open to connecting with new people!
+            </p>
+
+        </section>
+
+
+        
+        <section class="social-grid">
+
+            <a href="https://wa.me/60196923545"
+               class="social-card whatsapp"
+               target="_blank">
+
+                <i class="fa-brands fa-whatsapp"></i>
+
+                <h3>WhatsApp</h3>
+                <p>Chat with me directly</p>
+
+            </a>
+
+
+            <a href="https://www.youtube.com/channel/UCDDnqSUDnEVFspdijO9wz2A"
+               class="social-card Youtube"
+               target="_blank">
+
+                <i class="fa-brands fa-Youtube"></i>
+
+                <h3>Youtube</h3>
+                <p>watch me live streaming!</p>
+
+            </a>
+
+
+            <a href="https://www.instagram.com/ichila115/"
+               class="social-card instagram"
+               target="_blank">
+
+                <i class="fa-brands fa-instagram"></i>
+
+                <h3>Instagram</h3>
+                <p>Follow my Instagram</p>
+
+            </a>
+
+
+            <a href="https://www.tiktok.com/@ichxla"
+               class="social-card tiktok"
+               target="_blank">
+
+                <i class="fa-brands fa-tiktok"></i>
+
+                <h3>TikTok</h3>
+                <p>Follow my TikTok</p>
+
+            </a>
+
+
+            <a href="mailto:chillymuaz@gmail.com"
+               class="social-card email">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                <h3>Email</h3>
+                <p>Send me an email</p>
+
+            </a>
+
+        </section>
+
+
+   
+        <section class="message-card">
+
+            <h2>Send Me a Message</h2>
+
+            <p>Have something to ask or discuss? Write your message below.</p>
+
+          
+<form action="https://formspree.io/f/mljnvnyk"
+      method="POST">
+
+    <input
+        type="text"
+        name="name"
+        placeholder="Your Name"
+        required>
+
+    <input
+        type="email"
+        name="email"
+        placeholder="Your Email"
+        required>
+
+    <textarea
+        name="message"
+        placeholder="Write your message here..."
+        required></textarea>
+
+    <button type="submit">Send Message</button>
+
+</form>
+
+        </section>
+
+    </main>
+       <script>
+    function toggleDropdown(event) {
+        event.preventDefault();
+
+        document.getElementById("dropdownmenu").classList.toggle("show");
+    }
+    function myFunction() {
+    if (confirm("Press OK to enter the next page")) {
+        window.location.href = "Intro.html";
+    } else {
+        alert("You cancelled!");
+    }
+}
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", function() {
+
+    document.body.classList.toggle("dark-mode");
+
+    // Check current mode
+    if (document.body.classList.contains("dark-mode")) {
+
+        themeToggle.textContent = "☀";
+
+        localStorage.setItem("theme", "dark");
+
+    } else {
+
+        themeToggle.textContent = "☾";
+
+        localStorage.setItem("theme", "light");
+
+    }
+
+});
+
+function updateMalaysiaClock() {
+    const now = new Date();
+
+    const dateElement = document.getElementById("malaysiaDate");
+    const timeElement = document.getElementById("malaysiaTime");
+
+    if (!dateElement || !timeElement) return;
+
+    const dateFormatter = new Intl.DateTimeFormat("ms-MY", {
+        timeZone: "Asia/Kuala_Lumpur",
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+
+    const timeFormatter = new Intl.DateTimeFormat("ms-MY", {
+        timeZone: "Asia/Kuala_Lumpur",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+    });
+
+    dateElement.textContent = dateFormatter.format(now);
+    timeElement.textContent = timeFormatter.format(now);
+}
+
+updateMalaysiaClock();
+setInterval(updateMalaysiaClock, 1000);
+   </script>
+   </body>
+   </html>
